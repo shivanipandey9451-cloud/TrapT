@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm fade-in">
+      <div class="card-body">
+        <h4>Email Phishing Scanner</h4>
+        <form method="POST" class="mt-3">
+          <div class="mb-3">
+            <textarea class="form-control" name="email" rows="7" placeholder="Paste suspicious email content (or HTML) here..." required></textarea>
+          </div>
+          <button class="btn btn-warning" type="submit">Scan Email</button>
+        </form>
+        {% if result %}
+          <div class="alert {% if flagged %}alert-danger{% else %}alert-success{% endif %} mt-3">
+            <strong>{{ result }}</strong>
+            <div class="small text-muted mt-1">Heuristic checks applied</div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

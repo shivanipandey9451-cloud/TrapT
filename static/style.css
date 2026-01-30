@@ -1,0 +1,43 @@
+/* static/style.css — theme & animations */
+:root{
+  --bg1:#071024;
+  --bg2:#1f2b4a;
+  --accent1:#7c3aed;
+  --accent2:#06b6d4;
+}
+body{
+  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+  color: brown;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  min-height:100vh;
+  background: url("/static/bg.png") no-repeat center center fixed;
+  margin: 0;
+  padding: 0;
+  background-size: cover;
+}
+.site-header{
+  background: linear-gradient(90deg,var(--accent2),var(--accent1));
+  box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  color:white;
+}
+.brand-title{ font-weight:700; font-size:18px; }
+.brand-sub{ font-size:12px; opacity:0.9; }
+.logo-circle{ width:48px;height:48px;border-radius:12px; display:flex;align-items:center;justify-content:center; background:rgba(255,255,255,0.12); font-weight:700; color:#fff;}
+.card{ border-radius:12px; overflow:hidden; }
+.tool-card{ transition:transform .2s ease, box-shadow .2s ease; }
+.tool-card:hover{ transform:translateY(-6px); box-shadow:0 10px 30px rgba(2,6,23,0.6); }
+.login-left{ background: linear-gradient(180deg, rgba(120, 33, 201, 0.18), rgba(0,0,0,0.35)); }
+.google-btn{ background:white;color:#222;border-radius:8px;padding:8px 10px;text-decoration:none; display:inline-flex;align-items:center;justify-content:center;gap:8px; }
+.form-control, .form-floating>.form-control { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); color: #e6eef8; }
+.form-control:focus{ box-shadow: 0 8px 24px rgba(124,58,237,0.12); border-color: rgba(124,58,237,0.9); }
+.fade-in{ animation: fadeIn 0.9s ease both; }
+.slide-in{ animation: slideIn 0.9s ease both; }
+.zoom-in{ animation: zoomIn 0.9s ease both; }
+.alert-success{ background: linear-gradient(90deg,#10b981,#34d399); color:#05201a; }
+.alert-danger{ background: linear-gradient(90deg,#ef4444,#f97316); color: #2b0a00; }
+@media (max-width:768px){ .login-left{ display:none; } }
+@keyframes fadeIn { from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+@keyframes slideIn { from{opacity:0; transform:translateY(18px)} to{opacity:1; transform:none} }
+@keyframes zoomIn { from{opacity:0; transform:scale(.96)} to{opacity:1; transform:scale(1)} }

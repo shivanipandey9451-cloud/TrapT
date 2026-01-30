@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-10">
+    <div class="card shadow-sm fade-in">
+      <div class="card-body">
+        <h4>Scan History</h4>
+        {% if scans %}
+        <div class="table-responsive">
+          <table class="table table-striped mt-3 align-middle">
+            <thead>
+              <tr><th>#</th><th>Type</th><th>Preview</th><th>Result</th><th>Date</th></tr>
+            </thead>
+            <tbody>
+              {% for s in scans %}
+              <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ s['scan_type'] }}</td>
+                <td style="max-width:400px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ s['input_text'] }}</td>
+                <td>
+                  <span class="badge {% if s['result'] == 'Phishing' %}bg-danger{% else %}bg-success{% endif %}">{{ s['result'] }}</span>
+                </td>
+                <td>{{ s['created_at'] }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+          <p class="text-muted">No scans yet — try scanning a URL or email.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
